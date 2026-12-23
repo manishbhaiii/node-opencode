@@ -7,6 +7,7 @@ const CONTAINER_DIR = process.cwd();
 dotenv.config({ path: path.join(CONTAINER_DIR, '.env') });
 
 const PORT = Number(process.env.SERVER_PORT);
+const USERNAME = process.env.OPENCODE_SERVER_USERNAME;
 const PASSWORD = process.env.OPENCODE_SERVER_PASSWORD;
 const HOST = '0.0.0.0';
 const LOCAL_BIN = path.join(CONTAINER_DIR, 'bin');
@@ -20,6 +21,11 @@ if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
 
 if (!PASSWORD) {
   console.error('[OpenCode-Starter] Set OPENCODE_SERVER_PASSWORD in .env.');
+  process.exit(1);
+}
+
+if (!USERNAME) {
+  console.error('[OpenCode-Starter] Set OPENCODE_SERVER_USERNAME in .env.');
   process.exit(1);
 }
 
@@ -56,6 +62,7 @@ function main() {
   log('Server IP         : ' + (process.env.SERVER_IP || 'N/A'));
   log('========================================');
 
+  process.env.OPENCODE_SERVER_USERNAME = USERNAME;
   process.env.OPENCODE_SERVER_PASSWORD = PASSWORD;
 
   ensureDir(LOCAL_BIN);
@@ -137,7 +144,7 @@ function main() {
   log('========================================');
   log('Launching: opencode serve');
   log('URL: http://' + (process.env.SERVER_IP || 'YOUR_IP') + ':' + PORT);
-  log('Username: opencode');
+  log('Username: ' + USERNAME);
   log('========================================');
 
   const args = opencodeBin === 'npx'
